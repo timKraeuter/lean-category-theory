@@ -28,6 +28,8 @@ The [Basic module](LeanCategoryTheory/Basic.lean) contains:
 - `mono_composition`: the composite of two monomorphisms is a monomorphism.
 - `epi_composition`: the composite of two epimorphisms is an epimorphism.
 - `iso_composition`: the composite of two isomorphisms is an isomorphism.
+- `every_iso_is_mono`: every isomorphism is a monomorphism.
+- `every_iso_is_epi`: every isomorphism is an epimorphism.
 - `identity_unique_left`: a morphism acting as a left identity is the identity.
 - `identity_unique_right`: a morphism acting as a right identity is the identity.
 - `identity_unique_right2`: the same right-identity result proved using `calc`.

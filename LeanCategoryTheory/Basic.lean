@@ -63,6 +63,36 @@ theorem iso_composition {X Y Z : C}
     rw [Category.id_comp]
     rw [IsIso.inv_hom_id g]
 
+theorem every_iso_is_mono {X Y : C}
+    (f : X ⟶ Y)
+    [IsIso f]:
+    Mono f := by
+  constructor
+  intro W g h equality
+  calc
+    g = g ≫ 𝟙 X := by rw [Category.comp_id]
+    _ = g ≫ (f ≫ inv f) := by rw [IsIso.hom_inv_id f]
+    _ = (g ≫ f) ≫ inv f := by rw [Category.assoc]
+    _ = (h ≫ f) ≫ inv f := by rw [equality]
+    _ = h ≫ (f ≫ inv f) := by rw [Category.assoc]
+    _ = h ≫ 𝟙 X := by rw [IsIso.hom_inv_id f]
+    _ = h := by rw [Category.comp_id]
+
+theorem every_iso_is_epi {X Y : C}
+    (f : X ⟶ Y)
+    [IsIso f]:
+    Epi f := by
+  constructor
+  intro W g h equality
+  calc
+    g = 𝟙 Y ≫ g := by rw [Category.id_comp]
+    _ = (inv f ≫ f) ≫ g := by rw [IsIso.inv_hom_id f]
+    _ = inv f ≫ (f ≫ g) := by rw [Category.assoc]
+    _ = inv f ≫ (f ≫ h) := by rw [equality]
+    _ = (inv f ≫ f) ≫ h := by rw [← Category.assoc]
+    _ = 𝟙 Y ≫ h := by rw [IsIso.inv_hom_id f]
+    _ = h := by rw [Category.id_comp]
+
 theorem identity_unique_left {X : C} (e : X ⟶ X)
     (h : ∀ {Y : C} (f : X ⟶ Y), e ≫ f = f) :
     e = 𝟙 X := by
