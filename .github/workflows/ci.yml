@@ -16,3 +16,4 @@ jobs:
         with:
           auto-config: false
           build: true
+          axiom-audit: true
