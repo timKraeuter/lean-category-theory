@@ -17,6 +17,52 @@ theorem compose_identities {X Y : C} (f : X ⟶ Y) :
     (𝟙 X) ≫ f ≫ (𝟙 Y) = f := by
   simp
 
+theorem mono_composition {X Y Z : C}
+    (f : X ⟶ Y)
+    (g: Y ⟶ Z)
+    (Monof : Mono f)
+    (Monog : Mono g) :
+    Mono (f ≫ g) := by
+  constructor
+  intro W a b h
+  apply Monof.right_cancellation
+  apply Monog.right_cancellation
+  simpa only [Category.assoc] using h
+
+theorem epi_composition {X Y Z : C}
+    (f : X ⟶ Y)
+    (g: Y ⟶ Z)
+    (Epif : Epi f)
+    (Epig : Epi g) :
+    Epi (f ≫ g) := by
+  constructor
+  intro W a b h
+  apply Epig.left_cancellation
+  apply Epif.left_cancellation
+  simpa only [Category.assoc] using h
+
+theorem iso_composition {X Y Z : C}
+    (f : X ⟶ Y)
+    (g: Y ⟶ Z)
+    [IsIso f]
+    [IsIso g] :
+    IsIso (f ≫ g) := by
+  constructor
+  use inv g ≫ inv f
+  constructor
+  case h.left =>
+    rw [Category.assoc]
+    rw [← Category.assoc g (inv g) (inv f)]
+    rw [IsIso.hom_inv_id g]
+    rw [Category.id_comp]
+    rw [IsIso.hom_inv_id f]
+  case h.right =>
+    rw [Category.assoc]
+    rw [← Category.assoc (inv f) f g]
+    rw [IsIso.inv_hom_id f]
+    rw [Category.id_comp]
+    rw [IsIso.inv_hom_id g]
+
 theorem identity_unique_left {X : C} (e : X ⟶ X)
     (h : ∀ {Y : C} (f : X ⟶ Y), e ≫ f = f) :
     e = 𝟙 X := by
