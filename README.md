@@ -41,6 +41,13 @@ The [Basic module](LeanCategoryTheory/Basic.lean) contains:
 - `terminal_objects_iso`: constructs the unique isomorphism between two terminal
   objects; its uniqueness follows from terminality.
 
+The [LimitsColimits module](LeanCategoryTheory/LimitsColimits.lean) contains:
+
+- `products_iso`: constructs an isomorphism between two products of the same
+  objects, using their universal properties.
+
+The module is also intended for coproduct (sum), pullback, and pushout proofs.
+
 The [library entry point](LeanCategoryTheory.lean) imports the project's proofs.
 
 Add new proof modules under `LeanCategoryTheory` and import them in

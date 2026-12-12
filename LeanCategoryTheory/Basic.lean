@@ -25,6 +25,7 @@ theorem mono_composition {X Y Z : C}
     Mono (f ≫ g) := by
   constructor
   intro W a b h
+  -- Work backwards: reduce a = b to equality after composing with f, then g.
   apply Monof.right_cancellation
   apply Monog.right_cancellation
   simpa only [Category.assoc] using h
@@ -37,6 +38,7 @@ theorem epi_composition {X Y Z : C}
     Epi (f ≫ g) := by
   constructor
   intro W a b h
+  -- For epimorphisms, cancel on the left; tactics work backwards from the goal.
   apply Epig.left_cancellation
   apply Epif.left_cancellation
   simpa only [Category.assoc] using h
@@ -48,7 +50,9 @@ theorem iso_composition {X Y Z : C}
     [IsIso g] :
     IsIso (f ≫ g) := by
   constructor
+  -- To return from Z to X, undo g first, then f.
   use inv g ≫ inv f
+  -- Prove both composites with the proposed inverse are identities.
   constructor
   case h.left =>
     rw [Category.assoc]
@@ -69,6 +73,7 @@ theorem every_iso_is_mono {X Y : C}
     Mono f := by
   constructor
   intro W g h equality
+  -- Append f and its inverse, then use equality to replace g with h.
   calc
     g = g ≫ 𝟙 X := by rw [Category.comp_id]
     _ = g ≫ (f ≫ inv f) := by rw [IsIso.hom_inv_id f]
@@ -84,6 +89,7 @@ theorem every_iso_is_epi {X Y : C}
     Epi f := by
   constructor
   intro W g h equality
+  -- Prepend the inverse of f and f, then use equality to replace g with h.
   calc
     g = 𝟙 Y ≫ g := by rw [Category.id_comp]
     _ = (inv f ≫ f) ≫ g := by rw [IsIso.inv_hom_id f]
@@ -96,6 +102,7 @@ theorem every_iso_is_epi {X Y : C}
 theorem identity_unique_left {X : C} (e : X ⟶ X)
     (h : ∀ {Y : C} (f : X ⟶ Y), e ≫ f = f) :
     e = 𝟙 X := by
+  -- Apply the assumed identity property to the identity morphism itself.
   have he := h (𝟙 X)
   rw [Category.comp_id] at he
   exact he
@@ -103,6 +110,7 @@ theorem identity_unique_left {X : C} (e : X ⟶ X)
 theorem identity_unique_right {X : C} (e : X ⟶ X)
     (h : ∀ {Y : C} (f : Y ⟶ X), f ≫ e = f) :
     e = 𝟙 X := by
+  -- The identity morphism is one of the morphisms covered by h.
   have he := h (𝟙 X)
   rw [Category.id_comp] at he
   exact he
@@ -118,6 +126,7 @@ theorem inverse_unique {X Y : C}
     (f : X ⟶ Y) (g h : Y ⟶ X)
     (hg : f ≫ g = 𝟙 X) (hh : h ≫ f = 𝟙 Y) :
     g = h := by
+  -- Insert h ≫ f, then regroup to use f ≫ g = 𝟙 X.
   calc
     g = 𝟙 Y ≫ g := by rw [Category.id_comp]
     _ = (h ≫ f) ≫ g := by rw [hh]
@@ -132,6 +141,7 @@ theorem inverse_of_composite {X Y Z : C}
     (hg : g ≫ g_inv = 𝟙 Y) (hg_inv : g_inv ≫ g = 𝟙 Z) :
     (f ≫ g) ≫ (g_inv ≫ f_inv) = 𝟙 X ∧
       (g_inv ≫ f_inv) ≫ (f ≫ g) = 𝟙 Z := by
+  -- Check the forward and reverse composites separately.
   constructor
   · calc
       (f ≫ g) ≫ (g_inv ≫ f_inv) =
@@ -151,6 +161,7 @@ theorem inverse_of_composite {X Y Z : C}
 def initial_objects_iso {I J : C}
  (hI : Limits.IsInitial I)
  (hJ : Limits.IsInitial J) : I ≅ J := by
+   -- Initiality provides the maps and makes their endomorphism composites unique.
    refine {
     hom := hI.to J
     inv := hJ.to I
@@ -161,6 +172,7 @@ def initial_objects_iso {I J : C}
 def terminal_objects_iso {I J : C}
  (hI : Limits.IsTerminal I)
  (hJ : Limits.IsTerminal J) : I ≅ J := by
+   -- Terminality provides the maps and makes their endomorphism composites unique.
    refine {
     hom := hJ.from I
     inv := hI.from J
