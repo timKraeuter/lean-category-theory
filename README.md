@@ -45,8 +45,10 @@ The [LimitsColimits module](LeanCategoryTheory/LimitsColimits.lean) contains:
 
 - `products_iso`: constructs an isomorphism between two products of the same
   objects, using their universal properties.
+- `sums_iso`: constructs an isomorphism between two coproducts (sums) of the
+  same objects, using their universal properties.
 
-The module is also intended for coproduct (sum), pullback, and pushout proofs.
+The module is also intended for pullback and pushout proofs.
 
 The [library entry point](LeanCategoryTheory.lean) imports the project's proofs.
 

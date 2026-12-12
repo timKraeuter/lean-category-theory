@@ -60,4 +60,52 @@ def products_iso {A B : C}
           _ = 𝟙 Q.pt ≫ Q.snd := by rw [Category.id_comp]
   }
 
+def sums_iso {A B : C}
+  (P Q : BinaryCofan A B) -- P.pt and Q.pt are two objects with injections from A and B
+  (SumP : IsColimit P) -- P is a sum
+  (SumQ : IsColimit Q) -- Q is a sum
+  : P.pt ≅ Q.pt := by -- Need to show isomorphism between the two sums
+  -- The universal properties give u : P.pt ⟶ Q.pt and v : Q.pt ⟶ P.pt.
+  let u := BinaryCofan.IsColimit.desc SumP Q.inl Q.inr
+  let v := BinaryCofan.IsColimit.desc SumQ P.inl P.inr
+  -- Construct an isomorphism by providing two morphisms and inverse laws.
+  refine {
+    hom := u
+    inv := v
+    -- Show that u followed by v is the identity on P.pt.
+    hom_inv_id := by
+      -- It is enough to compare each injection into P followed by the two morphisms.
+      apply BinaryCofan.IsColimit.hom_ext SumP
+      -- The coproduct universal properties reduce each composite to P's injection.
+      case h₁ =>
+        calc
+          P.inl ≫ (u ≫ v) = (P.inl ≫ u) ≫ v := by rw [Category.assoc]
+          _ = Q.inl ≫ v := by simp only [u, BinaryCofan.IsColimit.inl_desc]
+          _ = P.inl := by simp only [v, BinaryCofan.IsColimit.inl_desc]
+          _ = P.inl ≫ 𝟙 P.pt := by rw [Category.comp_id]
+      case h₂ =>
+        calc
+          P.inr ≫ (u ≫ v) = (P.inr ≫ u) ≫ v := by rw [Category.assoc]
+          _ = Q.inr ≫ v := by simp only [u, BinaryCofan.IsColimit.inr_desc]
+          _ = P.inr := by simp only [v, BinaryCofan.IsColimit.inr_desc]
+          _ = P.inr ≫ 𝟙 P.pt := by rw [Category.comp_id]
+    -- Show that v followed by u is the identity on Q.pt.
+    inv_hom_id := by
+      -- Compare each injection into Q followed by the two morphisms.
+      apply BinaryCofan.IsColimit.hom_ext SumQ
+      -- The universal properties reduce each composite to Q's injection.
+      case h₁ =>
+        calc
+          Q.inl ≫ (v ≫ u) = (Q.inl ≫ v) ≫ u := by rw [Category.assoc]
+          _ = P.inl ≫ u := by simp only [v, BinaryCofan.IsColimit.inl_desc]
+          _ = Q.inl := by simp only [u, BinaryCofan.IsColimit.inl_desc]
+          _ = Q.inl ≫ 𝟙 Q.pt := by rw [Category.comp_id]
+      case h₂ =>
+        calc
+          Q.inr ≫ (v ≫ u) = (Q.inr ≫ v) ≫ u := by rw [Category.assoc]
+          _ = P.inr ≫ u := by simp only [v, BinaryCofan.IsColimit.inr_desc]
+          _ = Q.inr := by simp only [u, BinaryCofan.IsColimit.inr_desc]
+          _ = Q.inr ≫ 𝟙 Q.pt := by rw [Category.comp_id]
+  }
+
 end LeanCategoryTheory
