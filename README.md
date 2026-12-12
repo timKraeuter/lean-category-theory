@@ -26,9 +26,10 @@ GitHub Actions runs `lake build` and audits proof axioms on pushes and pull
 requests. The audit rejects unfinished proofs using `sorry` or `admit` and
 axioms outside its standard allowlist.
 
-## Proofs
+## Formalized proofs
 
-The [Basic module](LeanCategoryTheory/Basic.lean) contains:
+The following proofs are implemented in Lean. The
+[Basic module](LeanCategoryTheory/Basic.lean) contains:
 
 - `compose_identities`: composing with identities on both sides changes nothing.
 - `mono_composition`: the composite of two monomorphisms is a monomorphism.
@@ -55,8 +56,6 @@ The [LimitsColimits module](LeanCategoryTheory/LimitsColimits.lean) contains:
   in opposite orders.
 - `sums_iso`: constructs an isomorphism between two coproducts (sums) of the
   same objects, using their universal properties.
-
-The module is also intended for pullback and pushout proofs.
 
 The [library entry point](LeanCategoryTheory.lean) imports the project's proofs.
 
