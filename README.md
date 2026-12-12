@@ -2,6 +2,12 @@
 
 Category-theory proofs in Lean, using mathlib. Just for fun!
 
+## Cheat sheet
+
+The category theory cheat sheet is available as a
+[PDF](docs/Category_theory_cheat_sheet.pdf), with its
+[LaTeX source](docs/main.tex).
+
 ## Setup
 
 Install [elan](https://github.com/leanprover/elan#installation), the Lean
@@ -45,6 +51,8 @@ The [LimitsColimits module](LeanCategoryTheory/LimitsColimits.lean) contains:
 
 - `products_iso`: constructs an isomorphism between two products of the same
   objects, using their universal properties.
+- `products_commute`: constructs an isomorphism between products of `A` and `B`
+  in opposite orders.
 - `sums_iso`: constructs an isomorphism between two coproducts (sums) of the
   same objects, using their universal properties.
 

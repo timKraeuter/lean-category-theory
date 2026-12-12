@@ -108,4 +108,49 @@ def sums_iso {A B : C}
           _ = Q.inr ≫ 𝟙 Q.pt := by rw [Category.comp_id]
   }
 
+def products_commute {A B : C}
+  (P : BinaryFan A B) -- P.pt is an object with projections to A and B
+  (Q : BinaryFan B A) -- Q.pt is an object with projections to B and A
+  (ProductP : IsLimit P) -- P is a product
+  (ProductQ : IsLimit Q) -- Q is a product
+  : P.pt ≅ Q.pt := by -- Need to show isomorphism between the two products
+  -- The universal properties give u : P.pt ⟶ Q.pt and v : Q.pt ⟶ P.pt.
+  let u := BinaryFan.IsLimit.lift ProductQ P.snd P.fst
+  let v := BinaryFan.IsLimit.lift ProductP Q.snd Q.fst
+  -- Construct an isomorphism by providing two morphisms and inverse laws.
+  refine {
+    hom := u
+    inv := v
+    hom_inv_id := by
+      -- It is enough to compare the two morphisms after both projections of P.
+      apply BinaryFan.IsLimit.hom_ext ProductP
+      case h₁ =>
+        calc
+          (u ≫ v) ≫ P.fst = u ≫ (v ≫ P.fst) := by rw [Category.assoc]
+          _ = u ≫ Q.snd := by simp only [v, BinaryFan.IsLimit.lift_fst]
+          _ = P.fst := by simp only [u, BinaryFan.IsLimit.lift_snd]
+          _ = 𝟙 P.pt ≫ P.fst := by rw [Category.id_comp]
+      case h₂ =>
+        calc
+          (u ≫ v) ≫ P.snd = u ≫ (v ≫ P.snd) := by rw [Category.assoc]
+          _ = u ≫ Q.fst := by simp only [v, BinaryFan.IsLimit.lift_snd]
+          _ = P.snd := by simp only [u, BinaryFan.IsLimit.lift_fst]
+          _ = 𝟙 P.pt ≫ P.snd := by rw [Category.id_comp]
+    inv_hom_id := by
+      -- It is enough to compare the two morphisms after both projections of Q.
+      apply BinaryFan.IsLimit.hom_ext ProductQ
+      case h₁ =>
+        calc
+          (v ≫ u) ≫ Q.fst = v ≫ (u ≫ Q.fst) := by rw [Category.assoc]
+          _ = v ≫ P.snd := by simp only [u, BinaryFan.IsLimit.lift_fst]
+          _ = Q.fst := by simp only [v, BinaryFan.IsLimit.lift_snd]
+          _ = 𝟙 Q.pt ≫ Q.fst := by rw [Category.id_comp]
+      case h₂ =>
+        calc
+          (v ≫ u) ≫ Q.snd = v ≫ (u ≫ Q.snd) := by rw [Category.assoc]
+          _ = v ≫ P.fst := by simp only [u, BinaryFan.IsLimit.lift_snd]
+          _ = Q.snd := by simp only [v, BinaryFan.IsLimit.lift_fst]
+          _ = 𝟙 Q.pt ≫ Q.snd := by rw [Category.id_comp]
+  }
+
 end LeanCategoryTheory

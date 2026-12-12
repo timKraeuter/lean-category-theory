@@ -1,0 +1,142 @@
+\documentclass[11pt]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\usepackage{cite}
+\usepackage{amsthm} % for proofs
+\usepackage{amsmath} % theorems, definitions, etc.
+\usepackage{amssymb} % mathbb
+\usepackage{color}
+\usepackage[all]{xy}
+\usepackage{url}
+\usepackage{etoolbox}
+\newtoggle{proofs}
+\toggletrue{proofs}
+\font\myfont=cmr12 at 15pt
+
+\title{Category theory cheat sheet}
+\author{Tim Kräuter}
+\date{\today}
+
+\begin{document}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\maketitle
+
+\begin{definition}[Product]
+Given two morphisms $p_1: C \to A$ and $p_2: C \to B$ (and a product $(A \times B, \pi_1, \pi_2)$) there is a unique morphism $u: C \to A \times B$ such that the diagram commutes.
+    $$
+    \xymatrix{
+        & \ar@[blue][dl]_{p_1} C \ar@[red]@{-->}[d]^{u} \ar@[blue][dr]^{p_2}& \\
+        A & \ar[l]^{\pi_1} A \times B \ar[r]_{\pi_2} & B  \\
+    }
+    $$
+\end{definition}
+
+\begin{definition}[Sum/Coproduct]
+Given two morphisms $p_1: A \to C$ and $p_2 : B \to C$ (and a sum $(A + B, i_1, i_2)$) there is a unique morphism $u: A + B \to C$ such that the diagram commutes \textbf{(dual to product)}.
+    $$
+    \xymatrix{
+        & C \\
+        \ar@[blue][ur]^{p_1} A \ar[r]_{i_1} & A + B \ar@[red]@{-->}[u]_{u} & \ar[l]^{i_2} B \ar@[blue][ul]_{p_2}& \\
+    }
+    $$
+\end{definition}
+
+\begin{definition}[Equaliser]
+Given $f \circ e = g \circ e$ and $p: C \to Y$ there is a unique
+morphism $u:C \to Z$ such that $e \circ u = p$ for every object $C$ with a morphism $p:C \to X$.
+    $$
+    \xymatrix{
+        Z \ar[r]^{e} & X \ar@/_/[r]_{g} \ar@/^/[r]^{f} & Y  \\
+        \ar@[red]@{-->}[u]^{u} C \ar@[blue][ur]_{p}\\
+    }
+    $$
+\end{definition}
+\begin{definition}[Coequaliser]
+Given $e \circ f = e \circ g$ and $p: Y \to C$ there is a unique
+morphism $u:Z \to C$ such that $u \circ e = p$ for every object $C$ with a morphism $p:Y \to C$ \textbf{(dual to equaliser)}.
+    $$
+    \xymatrix{
+        X \ar@/_/[r]_{g} \ar@/^/[r]^{f} & Y \ar[r]^{e} \ar@[blue][rd]^{p} & Z \ar@[red]@{-->}[d]^{u}\\
+        & & C \\
+    }
+    $$
+\end{definition}
+\begin{definition}[Pullback]
+	Given a co-span $A \overset{f}{\to} C \overset{g}{\leftarrow} B$ a pullback of $f$ and $g$ is given by the span $A \overset{\pi_1}{\leftarrow} A\times_{f,g}B \overset{\pi_2}{\to} B$ such that $f\circ \pi_1 = g \circ \pi_2$.
+	$$
+	\xymatrix{
+		& C & & \\
+		A \ar[ur]^{f}& & B \ar[ul]_{g}\\
+		& \ar[ul]^{\pi_1} A \times_{f,g} B \ar[ur]_{\pi_2}\\
+		& \ar@/^1pc/@[blue][uul]^{p_1} X \ar@[red]@{-->}[u]_{u\textbf{!}} \ar@/_1pc/@[blue][uur]_{p_2}
+	}
+	$$
+	There is a unique morphism $u: X \to A\times_{f,g}B$ for all pairs of morphisms $p_1: X \to A$ and $p_2: X \to B$ with $f \circ p_1 = g \circ p_2 $ such that $\pi_1 \circ u = p_1$ and $\pi_2 \circ u = p_2$. 
+\end{definition}
+
+\begin{definition}[Pushout]
+    Given a span $A \overset{f}{\leftarrow} C \overset{g}{\to} B$ a pushout of $f$ and $g$ is given by the co-span $A \overset{i_1}{\to} A+_{f,g}B \overset{i_2}{\leftarrow} B$ such that $i_1 \circ f = i_2 \circ g$ \textbf{(dual to pullback)}.
+    $$
+    \xymatrix{
+        & C \ar[dl]_{f} \ar[dr]^{g} & \\
+        A \ar[dr]_{i_1} \ar@/_1pc/@[blue][ddr]_{p_1}
+        & & B \ar[dl]^{i_2} \ar@/^1pc/@[blue][ddl]^{p_2}\\
+        & A+_{f,g}B \ar@[red]@{-->}[d]^{u\textbf{!}} & \\
+        & X &
+    }
+    $$
+    There is a unique morphism $u: A+_{f,g}B \to X$ for all pairs of morphisms $p_1: A \to X$ and $p_2: B \to X$ with $p_1 \circ f = p_2 \circ g$ such that $u \circ i_1 = p_1$ and $u \circ i_2 = p_2$.
+\end{definition}
+
+\newpage
+
+\iftoggle{proofs}{
+    \begin{proposition}
+    Pullbacks can be obtained from products and equalisers.
+\end{proposition}
+\begin{proof}
+    We begin with a co-span which is the starting point for every pullback construction:
+    $$
+    \xymatrix{
+    & C & & \\
+    A \ar[ur]^{f}& & B \ar[ul]_{g}\\
+    }
+    $$
+    The first step is to calculate the product of $A$ and $B$, which is illustrated in the following diagram:
+    $$
+    \xymatrix{
+    & C & & \\
+    A \ar[ur]^{f}& & B \ar[ul]_{g}\\
+    & \ar[ul]^{\pi_1} A \times B \ar[ur]_{\pi_2}\\
+    }
+    $$
+    Following the product we have $f \circ \pi_1$ and $g \circ \pi_2$ from $A \times B \to C$ for which we can calculate the equaliser $e: A \times_C B \to A \times B$:
+    $$
+    \xymatrix{
+    & C & & \\
+    A \ar[ur]^{f}& & B \ar[ul]_{g}\\
+    & \ar[ul]^{\pi_1} A \times B \ar[ur]_{\pi_2}\\
+    & A \times_C B \ar[u]_{e}\\
+    }
+    $$
+    The pullback is given by $(A \times_C B, \pi_1 \circ e, \pi_2 \circ e)$.
+    
+    Given two morphisms $p_1: X \to A$ and $p_2: X \to B$ how can the unique morphism from $u: X \to A \times_C B$ be obtained? Due to the universal property of the product we receive $u_\times : X \to A \times B$.
+    $$
+    \xymatrix{
+    & C & & \\
+    A \ar[ur]^{f}& & B \ar[ul]_{g}\\
+    & \ar[ul]^{\pi_1} A \times B \ar[ur]_{\pi_2}\\
+    & A \times_C B \ar[u]_{e}\\
+    & \ar@/^2pc/@[blue][uuul]^{p_1} X \ar@[red]@{-->}[u]_{u} \ar@/_2pc/@[red]@{-->}[uu]_{u_\times} \ar@/_2pc/@[blue][uuur]_{p_2}\\
+    }
+    $$
+    Owing to the universal property of the equaliser and the new morphism $u_\times$ we get $u: X \to A \times_C B$.
+    As a result of the commutativity of the product and equaliser it can be shown that $\pi_1 \circ e \circ u = p_1$ and $\pi_2 \circ e \circ u = p_2$ as defined by the pullback construction.
+\end{proof}
+}{
+% empty if not proofs
+}
+\end{document}
